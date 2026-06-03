@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phaneen Jenne | ML Engineer</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --border: #2a2a2a;
+      --accent: #7c3aed;
+      --accent-light: #a78bfa;
+      --text: #e5e5e5;
+      --muted: #888;
+      --font: 'Inter', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-weight: 700; font-size: 1.1rem; color: var(--text); letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 1.8rem; }
+    .nav-links a { color: var(--muted); font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 6rem 2rem; max-width: 900px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent-light); margin-bottom: 0.5rem;
+    }
+    h2 { font-size: 2rem; font-weight: 700; margin-bottom: 2rem; }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; padding-top: 5rem;
+    }
+    .hero-tag {
+      display: inline-block; background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.4);
+      color: var(--accent-light); font-size: 0.8rem;
+      padding: 0.3rem 0.9rem; border-radius: 99px; margin-bottom: 1.5rem;
+    }
+    #hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -2px; margin-bottom: 1.2rem;
+    }
+    #hero h1 span { color: var(--accent-light); }
+    .hero-sub { font-size: 1.15rem; color: var(--muted); max-width: 540px; margin-bottom: 2.5rem; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.7rem 1.6rem; border-radius: 8px;
+      font-size: 0.95rem; font-weight: 500; cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn:hover { opacity: 0.85; transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; border: none; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+    /* ===== ABOUT ===== */
+    #about p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1rem; max-width: 680px; }
+    #about p strong { color: var(--text); }
+
+    /* ===== SKILLS ===== */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem;
+    }
+    .skill-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.2rem 1.4rem;
+    }
+    .skill-card h3 { font-size: 0.85rem; color: var(--accent-light); margin-bottom: 0.7rem; font-weight: 600; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.78rem;
+      padding: 0.2rem 0.6rem; border-radius: 4px;
+    }
+
+    /* ===== PROJECTS ===== */
+    .projects-grid { display: grid; gap: 1.5rem; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.8rem;
+      transition: border-color 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent); }
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
+    .project-card h3 { font-size: 1.1rem; font-weight: 600; }
+    .project-links { display: flex; gap: 0.8rem; flex-shrink: 0; }
+    .project-links a { font-size: 0.8rem; color: var(--muted); transition: color 0.2s; }
+    .project-links a:hover { color: var(--accent-light); text-decoration: none; }
+    .project-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    /* ===== CONTACT ===== */
+    #contact { text-align: center; }
+    #contact p { color: var(--muted); margin-bottom: 2rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center; padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem;
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">PhaneenJenne.dev</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <span class="hero-tag">Open to opportunities</span>
+    <h1>Hi, I'm <span>Phaneen Jenne</span>.<br>I build ML systems<br>that actually ship.</h1>
+    <p class="hero-sub">
+      Machine Learning Engineer specializing in NLP, computer vision, and deploying
+      scalable ML pipelines to production.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">About</p>
+    <h2>Who I am</h2>
+    <p>
+      I'm a <strong>Machine Learning Engineer</strong> with X years of experience turning research
+      ideas into reliable, production-ready systems. I care deeply about model interpretability,
+      efficient inference, and clean ML codebases.
+    </p>
+    <p>
+      Previously at <strong>Company A</strong> and <strong>Company B</strong>. I hold a degree in
+      Computer Science / Statistics from <strong>Your University</strong>.
+    </p>
+    <p>
+      Outside of work I enjoy reading ML papers, contributing to open-source, and
+      [your hobby here].
+    </p>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">Skills</p>
+    <h2>What I work with</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>ML / Deep Learning</h3>
+        <div class="skill-tags">
+          <span class="tag">PyTorch</span>
+          <span class="tag">TensorFlow</span>
+          <span class="tag">Hugging Face</span>
+          <span class="tag">scikit-learn</span>
+          <span class="tag">XGBoost</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>MLOps & Infra</h3>
+        <div class="skill-tags">
+          <span class="tag">MLflow</span>
+          <span class="tag">Kubeflow</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Airflow</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Cloud</h3>
+        <div class="skill-tags">
+          <span class="tag">AWS SageMaker</span>
+          <span class="tag">GCP Vertex AI</span>
+          <span class="tag">Azure ML</span>
+          <span class="tag">S3</span>
+          <span class="tag">BigQuery</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Languages</h3>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Bash</span>
+          <span class="tag">C++</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Data</h3>
+        <div class="skill-tags">
+          <span class="tag">Pandas</span>
+          <span class="tag">Spark</span>
+          <span class="tag">dbt</span>
+          <span class="tag">Kafka</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Specializations</h3>
+        <div class="skill-tags">
+          <span class="tag">NLP</span>
+          <span class="tag">LLMs</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">RAG</span>
+          <span class="tag">Recommendation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">Projects</p>
+    <h2>Things I've built</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-header">
+          <h3>Semantic Search Engine</h3>
+          <div class="project-links">
+            <a href="#" target="_blank">GitHub ↗</a>
+            <a href="#" target="_blank">Demo ↗</a>
+          </div>
+        </div>
+        <p>
+          Built a dense retrieval system using bi-encoder models (sentence-transformers) + FAISS
+          for sub-50ms vector search over 10M documents. Deployed on AWS with auto-scaling.
+        </p>
+        <div class="project-stack">
+          <span class="tag">PyTorch</span>
+          <span class="tag">FAISS</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">AWS</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <h3>Real-time Fraud Detection</h3>
+          <div class="project-links">
+            <a href="#" target="_blank">GitHub ↗</a>
+          </div>
+        </div>
+        <p>
+          Designed a streaming ML pipeline with Kafka + Flink that scores transactions in &lt;10ms.
+          Gradient-boosted model with feature store integration reduced false positives by 30%.
+        </p>
+        <div class="project-stack">
+          <span class="tag">XGBoost</span>
+          <span class="tag">Kafka</span>
+          <span class="tag">Flink</span>
+          <span class="tag">Feast</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <h3>LLM Fine-tuning Pipeline</h3>
+          <div class="project-links">
+            <a href="#" target="_blank">GitHub ↗</a>
+            <a href="#" target="_blank">Blog ↗</a>
+          </div>
+        </div>
+        <p>
+          End-to-end LoRA fine-tuning pipeline for domain-specific instruction following.
+          Includes data curation, PEFT training, quantization (GPTQ), and vLLM serving.
+        </p>
+        <div class="project-stack">
+          <span class="tag">Hugging Face</span>
+          <span class="tag">PEFT</span>
+          <span class="tag">vLLM</span>
+          <span class="tag">GPTQ</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <h3>Computer Vision QA System</h3>
+          <div class="project-links">
+            <a href="#" target="_blank">GitHub ↗</a>
+          </div>
+        </div>
+        <p>
+          Automated visual defect detection for manufacturing using YOLOv8 + SAM segmentation.
+          Achieved 98.4% precision at 30 FPS on edge hardware (NVIDIA Jetson).
+        </p>
+        <div class="project-stack">
+          <span class="tag">YOLOv8</span>
+          <span class="tag">SAM</span>
+          <span class="tag">TensorRT</span>
+          <span class="tag">Jetson</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Contact</p>
+    <h2>Let's work together</h2>
+    <p>I'm currently open to full-time roles and interesting freelance projects. Drop me a line.</p>
+    <div class="contact-links">
+      <a href="mailto:your@email.com" class="btn btn-primary">your@email.com</a>
+      <a href="https://github.com/yourusername" target="_blank" class="btn btn-outline">GitHub</a>
+      <a href="https://linkedin.com/in/yourusername" target="_blank" class="btn btn-outline">LinkedIn</a>
+      <a href="https://twitter.com/yourusername" target="_blank" class="btn btn-outline">Twitter/X</a>
+    </div>
+  </section>
+
+  <footer>
+    Built by Phaneen Jenne · 2026
+  </footer>
+
+</body>
+</html>
